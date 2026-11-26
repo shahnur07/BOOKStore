@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ef">
+    <meta name="description" content="Find your next favorite read at BookStore.">
+    <title>BookStore — stories worth keeping</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="BookStore home">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>book<span class="brand-light">store</span></span>
+        </a>
+        <nav class="header-actions" aria-label="Account and shopping">
+            <button class="text-button" id="account-toggle" type="button">Sign in</button>
+            <button class="bag-button" id="bag-toggle" type="button" aria-expanded="false">
+                Your bag <span id="bag-count" class="bag-count">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">A good book stays with you</p>
+                <h1>Make room<br>for a <em>new story.</em></h1>
+                <p class="hero-description">Thoughtful reads, timeless favorites, and the next book you won't want to put down.</p>
+                <a class="primary-link" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="sun"></div>
+                <div class="hero-book book-one"><span>THE<br>QUIET<br>HOURS</span><small>A NOVEL</small></div>
+                <div class="hero-book book-two"><span>WILD<br>PLACES</span><small>FIELD NOTES</small></div>
+                <div class="hero-book book-three"><span>BETWEEN<br>THE LINES</span><small>ESSAYS</small></div>
+                <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✳</span>
+            </div>
+            <div class="hero-note">INDEPENDENTLY CURATED<br>FOR CURIOUS MINDS</div>
+        </section>
+
+        <section class="collection" id="collection">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Find your next favorite</p>
+                    <h2>The collection</h2>
+                </div>
+                <p id="collection-count" class="collection-count">Loading books…</p>
+            </div>
+            <div class="toolbar">
+                <label class="search-box">
+                    <span class="visually-hidden">Search by title or author</span>
+                    <span aria-hidden="true">⌕</span>
+                    <input id="book-search" type="search" placeholder="Search title or author" autocomplete="off">
+                </label>
+                <label class="sort-box">
+                    <span class="visually-hidden">Sort books</span>
+                    <select id="book-sort">
+                        <option value="newest">Recently added</option>
+                        <option value="title">Title A–Z</option>
+                        <option value="price_asc">Price: low to high</option>
+                        <option value="price_desc">Price: high to low</option>
+                    </select>
+                </label>
+            </div>
+            <div id="store-status" class="store-status" role="status" aria-live="polite"></div>
+            <div id="book-grid" class="book-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="newsletter">
+            <div>
+                <p class="eyebrow">A little note for your inbox</p>
+                <h2>Good books. No noise.</h2>
+            </div>
+            <form id="newsletter-form" class="newsletter-form">
+                <label class="visually-hidden" for="newsletter-email">Your email address</label>
+                <input id="newsletter-email" name="email" type="email" placeholder="Your email address" required>
+                <button type="submit">Keep me posted <span aria-hidden="true">→</span></button>
+            </form>
+            <p id="newsletter-message" class="newsletter-message" role="status"></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">B</span><span>book<span class="brand-light">store</span></span></a>
+        <p>For the love of a good story.</p>
+        <div><a href="/api/books">Books API</a><a href="/health">Service status</a></div>
+    </footer>
+
+    <dialog id="account-dialog" class="account-dialog">
+        <form method="dialog"><button class="dialog-close" aria-label="Close sign in" type="submit">×</button></form>
+        <p class="eyebrow">Your BookStore account</p>
+        <h2 id="account-title">Welcome back</h2>
+        <p id="account-subtitle" class="dialog-description">Sign in to pick up where you left off.</p>
+        <form id="account-form" class="account-form">
+            <label id="name-field" class="hidden">Name<input name="name" autocomplete="name" minlength="2" maxlength="80"></label>
+            <label id="username-field">Username<input name="username" type="text" autocomplete="username" minlength="3" maxlength="30" autocapitalize="none" spellcheck="false" required></label>
+            <label id="email-field" class="hidden">Email<input name="email" type="email" autocomplete="email" maxlength="254"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+            <button id="account-submit" class="solid-button" type="submit">Sign in</button>
+        </form>
+        <p id="account-message" class="form-message" role="status" aria-live="polite"></p>
+        <button id="account-mode" class="text-button mode-button" type="button">New here? Create an account</button>
+    </dialog>
+
+    <dialog id="bag-dialog" class="bag-dialog">
+        <div class="bag-heading"><div><p class="eyebrow">Saved for later</p><h2>Your bag</h2></div><form method="dialog"><button class="dialog-close" aria-label="Close bag">×</button></form></div>
+        <div id="bag-items" class="bag-items"></div>
+        <div class="bag-total"><span>Subtotal</span><strong id="bag-subtotal">$0.00</strong></div>
+        <p class="bag-note">A lovely stack is a good start. Checkout isn't available yet.</p>
+    </dialog>
+
+    <dialog id="book-dialog" class="book-dialog" aria-labelledby="detail-title">
+        <form method="dialog"><button class="dialog-close" aria-label="Close book details">×</button></form>
+        <div id="book-detail-content" class="book-detail-content"></div>
+    </dialog>
+</body>
+</html>
